@@ -1,0 +1,25 @@
+{
+    "manifest_version": 3,
+    "name": "Naver CAPTCHA Auto Solver",
+    "version": "2.0",
+    "description": "Automatically solves Naver CAPTCHA using OpenAI Vision with retry & queue system.",
+    
+    "permissions": ["storage", "scripting", "activeTab"],
+    "host_permissions": ["https://*.naver.com/*"],
+  
+    "background": {
+      "service_worker": "background.js"
+    },
+  
+    "content_scripts": [
+      {
+        "matches": ["https://*.naver.com/*"],
+        "js": ["content.js"]
+      }
+    ],
+  
+    "action": {
+      "default_popup": "popup.html"
+    }
+  }
+  
