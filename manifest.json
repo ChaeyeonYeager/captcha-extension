@@ -3,23 +3,25 @@
     "name": "Naver CAPTCHA Auto Solver",
     "version": "2.0",
     "description": "Automatically solves Naver CAPTCHA using OpenAI Vision with retry & queue system.",
-    
-    "permissions": ["storage", "scripting", "activeTab"],
-    "host_permissions": ["https://*.naver.com/*"],
-  
+    "permissions": ["storage", "activeTab", "scripting"],
+    "host_permissions": [
+      "https://nid.naver.com/*",
+      "https://*.naver.com/*"
+    ],
+    "action": {
+      "default_popup": "popup.html"
+    },
     "background": {
       "service_worker": "background.js"
     },
-  
     "content_scripts": [
       {
-        "matches": ["https://*.naver.com/*"],
+        "matches": [
+          "https://nid.naver.com/*",
+          "https://*.naver.com/*"
+        ],
         "js": ["content.js"]
       }
-    ],
-  
-    "action": {
-      "default_popup": "popup.html"
-    }
+    ]
   }
   
